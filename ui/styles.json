@@ -1,0 +1,123 @@
+{
+  "_doc": "Parametric widget styles. Sizes are UI pixels at 1x (the MPC tab area is 1280 x 628); heights and depths are millimetres. 'render' holds global render settings, 'lighting' the light rig shared by every asset so widgets and panels composite consistently. Materials are { preset, color, roughness, ... } (see blender/panel_art/materials.py). Every style is rendered once and reused by every widget that names it. Look: a 1980s Soviet instrument - black crinkle-finish panel, cream legends, red section titles, black ribbed knobs with a white line, black bar-knob rotary switches, chrome bat toggles.",
+
+  "render": {
+    "pxPerMm": 4.0,
+    "samples": 256,
+    "panelSamples": 384,
+    "quickSamples": 24,
+    "view": "AgX",
+    "look": "AgX - Punchy",
+    "exposure": 0.0,
+    "frames": 101,
+    "_framesDoc": "Default film-strip frame count; a style may set its own 'frames' (selectors: one frame per position). Keep strips (frame height x frames) near or below ~20000 px."
+  },
+
+  "lighting": {
+    "sunAzimuth": 135,
+    "sunElevation": 52,
+    "sunAngle": 9,
+    "sunStrength": 3.2,
+    "hdri": "studio.exr",
+    "hdriStrength": 0.55,
+    "hdriRotation": 40,
+    "fillStrength": 0.0,
+    "softboxStrength": 1.6,
+    "softboxSize": 4000,
+    "softboxHeight": 900
+  },
+
+  "fonts": {
+    "label": "art/fonts/Lato-Heavy.ttf",
+    "title": "art/fonts/Lato-Black.ttf",
+    "small": "art/fonts/Lato-Bold.ttf",
+    "logo": "art/fonts/Lato-Black.ttf",
+    "brand": "art/fonts/Lato-Semibold.ttf"
+  },
+
+  "panels": {
+    "soviet": {
+      "material": { "preset": "powder", "color": "#222326", "roughness": 0.72 },
+      "ink":      { "color": "#ebe5d3", "roughness": 0.5 },
+      "accent":   { "color": "#d23a2a", "roughness": 0.45 },
+      "paint":    { "color": "#0c0c0d", "roughness": 0.7 },
+      "thickness": 2.0,
+      "edgeBevel": 0.35,
+      "screws": { "inset": 14, "diameter": 12, "material": { "preset": "chrome", "color": "#c9ccd0", "roughness": 0.14 } },
+      "slotDepth": 4.0
+    }
+  },
+
+  "widgets": {
+    "knob_p": {
+      "kind": "knob",
+      "diameter": 72,
+      "height": 12.0,
+      "skirt": { "ratio": 1.0, "height": 2.2, "material": { "preset": "plastic", "color": "#121213", "roughness": 0.4 } },
+      "body":  { "ratio": 0.82, "taper": 0.93, "knurl": 30, "knurlDepth": 0.6, "material": { "preset": "plastic", "color": "#151516", "roughness": 0.34 } },
+      "top":   { "dish": 0.0, "fillet": 1.2, "cap": 0.0 },
+      "pointer": { "type": "line", "on": "skirt+top", "color": "#f1ece0", "width": 0.09, "from": 0.18, "to": 0.99 },
+      "scale": { "ticks": 11, "major": 5, "radius": 1.14, "length": 0.10, "width": 2.0, "numbers": false }
+    },
+    "knob_p_bi": {
+      "kind": "knob", "extends": "knob_p",
+      "pointer": { "type": "line", "on": "skirt+top", "color": "#e0402e", "width": 0.09, "from": 0.18, "to": 0.99 },
+      "scale": { "ticks": 11, "major": 5, "radius": 1.14, "length": 0.10, "width": 2.0, "bipolar": true }
+    },
+    "knob_p_num": {
+      "kind": "knob", "extends": "knob_p",
+      "scale": { "ticks": 11, "major": 5, "radius": 1.2, "length": 0.09, "width": 2.0, "numbers": true }
+    },
+    "knob_p_l": {
+      "kind": "knob",
+      "diameter": 112,
+      "height": 14.0,
+      "skirt": { "ratio": 1.0, "height": 2.8, "material": { "preset": "plastic", "color": "#121213", "roughness": 0.4 } },
+      "body":  { "ratio": 0.80, "taper": 0.93, "knurl": 40, "knurlDepth": 0.8, "material": { "preset": "plastic", "color": "#151516", "roughness": 0.34 } },
+      "top":   { "dish": 0.0, "fillet": 1.5, "cap": 0.0 },
+      "pointer": { "type": "line", "on": "skirt+top", "color": "#f1ece0", "width": 0.07, "from": 0.15, "to": 0.99 },
+      "scale": { "ticks": 11, "major": 5, "radius": 1.10, "length": 0.08, "width": 2.2, "numbers": true }
+    },
+    "sel5": {
+      "kind": "knob",
+      "diameter": 70,
+      "height": 12.0,
+      "frames": 5,
+      "sweep": 120,
+      "chickenhead": true,
+      "skirt": { "ratio": 0.62, "height": 2.2, "material": { "preset": "aluminium", "color": "#b9bcc1", "roughness": 0.3, "brushed": 0.8 } },
+      "body":  { "ratio": 1.0, "taper": 0.84, "knurl": 0, "material": { "preset": "bakelite", "color": "#141210", "roughness": 0.22 } },
+      "top":   { "dish": 0.0, "fillet": 1.1, "cap": 0.0 },
+      "pointer": { "type": "line", "on": "top", "color": "#f1ece0", "width": 0.07, "from": 0.35, "to": 0.95 },
+      "scale": { "radius": 1.12, "length": 0.14, "width": 2.2 }
+    },
+    "sel5w": { "kind": "knob", "extends": "sel5", "sweep": 220 },
+    "sel4w": { "kind": "knob", "extends": "sel5", "frames": 4, "sweep": 210 },
+    "sel3": { "kind": "knob", "extends": "sel5", "frames": 3, "sweep": 90 },
+
+    "fader_p": {
+      "kind": "fader",
+      "orientation": "vertical",
+      "travel": 270,
+      "frames": 49,
+      "cap": { "width": 44, "length": 64, "height": 8.0, "ridges": 5, "ridgeDepth": 0.35, "material": { "preset": "plastic", "color": "#141415", "roughness": 0.35 } },
+      "line": { "color": "#f1ece0", "width": 0.07 },
+      "slot": { "width": 10, "extra": 8 },
+      "scale": { "ticks": 11, "major": 5, "offset": 30, "length": 9, "width": 2.0, "side": "left" }
+    },
+    "fader_p_vol": {
+      "kind": "fader", "extends": "fader_p",
+      "cap": { "width": 44, "length": 60, "height": 7.0, "ridges": 0, "material": { "preset": "aluminium", "color": "#c6c9ce", "roughness": 0.24, "brushed": 0.8 } },
+      "line": { "color": "#e0402e", "width": 0.08 }
+    },
+
+    "toggle_p": {
+      "kind": "toggle",
+      "width": 44, "height": 76,
+      "bat": { "length": 14.0, "angle": 30, "thickness": 1.6, "material": { "preset": "chrome", "color": "#d6d9dd", "roughness": 0.06 } },
+      "nut": { "diameter": 13.0, "material": { "preset": "chrome", "color": "#c8ccd1", "roughness": 0.12 } }
+    }
+  },
+
+  "displays": {}
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Pollywox",
+  "manufacturer": "Aboa Vibrans",
+  "version": "0.1.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "AvPw",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/pollywox-arm32.so",
+  "file64": "VST/pollywox-arm64.so",
+  "description": "Pollywox: a duophonic analogue synthesizer modelled on the circuits of the 1980s Soviet Polivoks, with a Blender-rendered panel.",
+  "author": "Aboa Vibrans",
+  "url": "",
+  "license": "Proprietary"
+}

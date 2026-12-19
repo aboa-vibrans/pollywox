@@ -1,0 +1,137 @@
+{
+  "_doc": "Page layout shared by the Blender renderer (panel backgrounds, printed labels), the MPC skin generator and the native editor. Coordinates are UI pixels in the 1280 x 628 MPC tab area, origin top-left. Widget x/y is the widget centre. 'param' is the parameter NAME as declared in src/Pollywox.cpp. Each page has up to four Q-Link groups of up to four controls; group g is Q-Link column g, control k is row k (top to bottom). Printed legends are Cyrillic as on the original instrument; the MPC shows the English parameter names when a control is touched. A label or selector position written '@name' prints an icon (tri, saw, square, pulse, narrow, random, noise, trap, ad).",
+  "canvas": { "width": 1280, "height": 628 },
+  "textScale": 1.2,
+  "_textScaleDoc": "Multiplies every text size: printed labels, titles, scale numbers, logo and the native editor's tabs and value bubble. Override per build with: make TEXT_SCALE=1.3 (only the page backgrounds re-render).",
+
+  "pages": [
+    {
+      "name": "GEN",
+      "panel": "soviet",
+      "labelSize": 18,
+      "prints": [
+        { "text": "POLLYWOX", "x": 34, "y": 36, "size": 34, "font": "logo", "ink": "accent", "align": "left", "tracking": 0.16 },
+        { "text": "ЭЛЕКТРОМУЗЫКАЛЬНЫЙ СИНТЕЗАТОР", "x": 290, "y": 39, "size": 13, "font": "small", "ink": "ink", "align": "left", "tracking": 0.22 },
+        { "text": "ABOA VIBRANS", "x": 1246, "y": 36, "size": 18, "font": "brand", "ink": "ink", "align": "right", "tracking": 0.35 }
+      ],
+      "sections": [
+        { "title": "ГЕНЕРАТОР I", "rect": [28, 70, 294, 534] },
+        { "title": "ГЕНЕРАТОР II", "rect": [338, 70, 294, 534] },
+        { "title": "МИКШЕР", "rect": [648, 70, 294, 534] },
+        { "title": "МОДУЛЯТОР", "rect": [958, 70, 294, 534] }
+      ],
+      "groups": [
+        { "rect": [28, 70, 294, 534],  "controls": ["Gen1 Range", "Gen1 Wave", "Gen1 Mod", "Tune"] },
+        { "rect": [338, 70, 294, 534], "controls": ["Gen2 Range", "Gen2 Wave", "Gen2 Mod", "Gen2 Detune"] },
+        { "rect": [648, 70, 294, 534], "controls": ["Mix Gen1", "Mix Gen2", "Mix Noise", "Volume"] },
+        { "rect": [958, 70, 294, 534], "controls": ["Mod Rate", "Mod Shape", "Wheel Mod", "Press Mod"] }
+      ],
+      "widgets": [
+        { "type": "knob", "style": "sel5", "param": "Gen1 Range", "x": 175, "y": 190, "label": "РЕГИСТР",
+          "positions": ["32", "16", "8", "4", "2"] },
+        { "type": "knob", "style": "sel5w", "param": "Gen1 Wave", "x": 175, "y": 350, "label": "ФОРМА",
+          "positions": ["@tri", "@saw", "@square", "@pulse", "@narrow"], "positionGap": 7 },
+        { "type": "knob", "style": "knob_p", "param": "Gen1 Mod", "x": 105, "y": 508, "label": "МОДУЛЯЦИЯ", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p_bi", "param": "Tune", "x": 245, "y": 508, "label": "СТРОЙ", "labelSize": 15 },
+
+        { "type": "knob", "style": "sel5", "param": "Gen2 Range", "x": 485, "y": 190, "label": "РЕГИСТР",
+          "positions": ["32", "16", "8", "4", "2"] },
+        { "type": "knob", "style": "sel5w", "param": "Gen2 Wave", "x": 485, "y": 350, "label": "ФОРМА",
+          "positions": ["@tri", "@saw", "@square", "@pulse", "@narrow"], "positionGap": 7 },
+        { "type": "knob", "style": "knob_p", "param": "Gen2 Mod", "x": 415, "y": 508, "label": "МОДУЛЯЦИЯ", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p_bi", "param": "Gen2 Detune", "x": 555, "y": 508, "label": "РАССТРОЙКА", "labelSize": 15 },
+
+        { "type": "fader", "style": "fader_p", "param": "Mix Gen1", "x": 700, "y": 320, "label": "I" },
+        { "type": "fader", "style": "fader_p", "param": "Mix Gen2", "x": 768, "y": 320, "label": "II" },
+        { "type": "fader", "style": "fader_p", "param": "Mix Noise", "x": 836, "y": 320, "label": "ШУМ" },
+        { "type": "fader", "style": "fader_p_vol", "param": "Volume", "x": 904, "y": 320, "label": "ГРОМК." },
+
+        { "type": "knob", "style": "knob_p_num", "param": "Mod Rate", "x": 1105, "y": 190, "label": "ЧАСТОТА" },
+        { "type": "knob", "style": "sel4w", "param": "Mod Shape", "x": 1105, "y": 350, "label": "РЕЖИМ",
+          "positions": ["@tri", "@square", "@random", "@noise"], "positionGap": 7 },
+        { "type": "knob", "style": "knob_p", "param": "Wheel Mod", "x": 1035, "y": 508, "label": "КОЛЕСО", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p", "param": "Press Mod", "x": 1175, "y": 508, "label": "НАЖИМ", "labelSize": 15 }
+      ]
+    },
+
+    {
+      "name": "FILTER",
+      "panel": "soviet",
+      "labelSize": 18,
+      "prints": [
+        { "text": "POLLYWOX", "x": 34, "y": 36, "size": 34, "font": "logo", "ink": "accent", "align": "left", "tracking": 0.16 },
+        { "text": "ЭЛЕКТРОМУЗЫКАЛЬНЫЙ СИНТЕЗАТОР", "x": 290, "y": 39, "size": 13, "font": "small", "ink": "ink", "align": "left", "tracking": 0.22 },
+        { "text": "ABOA VIBRANS", "x": 1246, "y": 36, "size": 18, "font": "brand", "ink": "ink", "align": "right", "tracking": 0.35 },
+        { "text": "ФИЛЬТР", "x": 1045, "y": 348, "size": 13, "font": "small", "ink": "accent", "tracking": 0.1 },
+        { "text": "ОГИБ. Ф", "x": 1125, "y": 348, "size": 13, "font": "small", "ink": "accent", "tracking": 0.1 },
+        { "text": "ОГИБ. У", "x": 1205, "y": 348, "size": 13, "font": "small", "ink": "accent", "tracking": 0.1 }
+      ],
+      "sections": [
+        { "title": "ФИЛЬТР", "rect": [28, 70, 294, 534] },
+        { "title": "ОГИБАЮЩАЯ Ф", "rect": [338, 70, 294, 534] },
+        { "title": "ОГИБАЮЩАЯ У", "rect": [648, 70, 294, 534] },
+        { "title": "УСИЛИТЕЛЬ", "rect": [958, 70, 294, 534] }
+      ],
+      "groups": [
+        { "rect": [28, 70, 294, 534],  "controls": ["Cutoff", "Resonance", "Filter Mod", "Filter Env"] },
+        { "rect": [338, 70, 294, 534], "controls": ["F Attack", "F Decay", "F Pedestal", "F Release"] },
+        { "rect": [648, 70, 294, 534], "controls": ["A Attack", "A Decay", "A Pedestal", "A Release"] },
+        { "rect": [958, 70, 294, 534], "controls": ["Amp Mod", "Filter Mode", "F Env Mode", "A Env Mode"] }
+      ],
+      "widgets": [
+        { "type": "knob", "style": "knob_p_l", "param": "Cutoff", "x": 175, "y": 205, "label": "ЧАСТОТА СРЕЗА" },
+        { "type": "knob", "style": "knob_p", "param": "Resonance", "x": 103, "y": 385, "label": "РЕЗОНАНС", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p", "param": "Filter Env", "x": 247, "y": 385, "label": "ОГИБАЮЩАЯ", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p", "param": "Filter Mod", "x": 175, "y": 512, "label": "МОДУЛЯЦИЯ", "labelSize": 15 },
+
+        { "type": "knob", "style": "knob_p", "param": "F Attack",   "x": 415, "y": 220, "label": "АТАКА", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p", "param": "F Decay",    "x": 555, "y": 220, "label": "ЗАТУХАНИЕ", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p", "param": "F Pedestal", "x": 415, "y": 430, "label": "ПЬЕДЕСТАЛ", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p", "param": "F Release",  "x": 555, "y": 430, "label": "ПОСЛЕЗВУЧ.", "labelSize": 15 },
+
+        { "type": "knob", "style": "knob_p", "param": "A Attack",   "x": 725, "y": 220, "label": "АТАКА", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p", "param": "A Decay",    "x": 865, "y": 220, "label": "ЗАТУХАНИЕ", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p", "param": "A Pedestal", "x": 725, "y": 430, "label": "ПЬЕДЕСТАЛ", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p", "param": "A Release",  "x": 865, "y": 430, "label": "ПОСЛЕЗВУЧ.", "labelSize": 15 },
+
+        { "type": "knob", "style": "knob_p_num", "param": "Amp Mod", "x": 1105, "y": 190, "label": "МОДУЛЯЦИЯ" },
+        { "type": "toggle", "style": "toggle_p", "param": "Filter Mode", "x": 1045, "y": 452, "label": "ППФ", "labelOff": "ФНЧ" },
+        { "type": "toggle", "style": "toggle_p", "param": "F Env Mode",  "x": 1125, "y": 452, "label": "@ad", "labelOff": "@trap" },
+        { "type": "toggle", "style": "toggle_p", "param": "A Env Mode",  "x": 1205, "y": 452, "label": "@ad", "labelOff": "@trap" }
+      ]
+    },
+
+    {
+      "name": "KEYS",
+      "panel": "soviet",
+      "labelSize": 18,
+      "prints": [
+        { "text": "POLLYWOX", "x": 34, "y": 36, "size": 34, "font": "logo", "ink": "accent", "align": "left", "tracking": 0.16 },
+        { "text": "ЭЛЕКТРОМУЗЫКАЛЬНЫЙ СИНТЕЗАТОР", "x": 290, "y": 39, "size": 13, "font": "small", "ink": "ink", "align": "left", "tracking": 0.22 },
+        { "text": "ABOA VIBRANS", "x": 1246, "y": 36, "size": 18, "font": "brand", "ink": "ink", "align": "right", "tracking": 0.35 },
+        { "text": "1 ГОЛОС  ·  ГЛИССАНДО  ·  2 ГОЛОСА", "x": 325, "y": 560, "size": 13, "font": "small", "ink": "ink", "tracking": 0.12 },
+        { "text": "ГЕНЕРАТОР I — НИЖНЯЯ КЛАВИША, ГЕНЕРАТОР II — ВЕРХНЯЯ", "x": 325, "y": 584, "size": 11, "font": "small", "ink": "ink", "tracking": 0.1 }
+      ],
+      "sections": [
+        { "title": "КЛАВИАТУРА", "rect": [28, 70, 594, 534] },
+        { "title": "ИСПОЛНЕНИЕ", "rect": [658, 70, 594, 534] }
+      ],
+      "groups": [
+        { "rect": [28, 70, 594, 534],  "controls": ["Keys", "Glide", "Bend Range", "Kbd Track"] },
+        { "rect": [658, 70, 594, 534], "controls": ["Vel > Amp", "Vel > Filter", "Note Prio", "Drift"] }
+      ],
+      "widgets": [
+        { "type": "knob", "style": "sel3", "param": "Keys", "x": 175, "y": 230, "label": "РЕЖИМ",
+          "positions": ["1", "ГЛ", "2"], "positionSize": 1.0 },
+        { "type": "knob", "style": "knob_p_l", "param": "Glide", "x": 470, "y": 230, "label": "ГЛИССАНДО" },
+        { "type": "knob", "style": "knob_p_num", "param": "Bend Range", "x": 175, "y": 430, "label": "ДИАПАЗОН ВЫСОТЫ", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p_num", "param": "Kbd Track", "x": 470, "y": 430, "label": "СЛЕЖЕНИЕ ФИЛЬТРА", "labelSize": 15 },
+
+        { "type": "knob", "style": "knob_p_num", "param": "Vel > Amp", "x": 805, "y": 230, "label": "СИЛА → УСИЛИТЕЛЬ", "labelSize": 15 },
+        { "type": "knob", "style": "knob_p_num", "param": "Vel > Filter", "x": 1105, "y": 230, "label": "СИЛА → ФИЛЬТР", "labelSize": 15 },
+        { "type": "toggle", "style": "toggle_p", "param": "Note Prio", "x": 805, "y": 440, "label": "ПОСЛЕДН.", "labelOff": "НИЖН." , "title": "ПРИОРИТЕТ" },
+        { "type": "knob", "style": "knob_p_num", "param": "Drift", "x": 1105, "y": 430, "label": "ДРЕЙФ", "labelSize": 15 }
+      ]
+    }
+  ]
+}
